@@ -1,0 +1,17 @@
+{
+  "name": "siwarga-rtrw",
+  "version": "1.0.0",
+  "description": "SiWarga RT/RW - Aplikasi Admin Iuran, Payment Gateway & Buku Kas",
+  "scripts": {
+    "prepare-www": "node -e \"const fs=require('fs'),path=require('path');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www',{recursive:true});for(const f of ['index.html','manifest.json','sw.js']){if(fs.existsSync(f))fs.copyFileSync(f,path.join('www',f));}for(const d of ['css','js','icons']){if(fs.existsSync(d))fs.cpSync(d,path.join('www',d),{recursive:true});}\"",
+    "cap:init": "npm run prepare-www && npx cap add android",
+    "cap:sync": "npm run prepare-www && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0"
+  }
+}

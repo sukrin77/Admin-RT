@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SiWarga RT/RW — Admin Iuran &amp; Kas Keuangan</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ==================== PORTAL GATE (WARGA & LOGIN ADMIN) ==================== -->
+  <div class="portal-gate no-print" id="portal-gate">
+    <header class="portal-topbar">
+      <div class="portal-brand">
+        <div class="brand-logo" aria-hidden="true">🏘️</div>
+        <div>
+          <div class="portal-brand-title" id="portal-org-name">SiWarga RT 005 / RW 002</div>
+          <div class="portal-brand-sub" id="portal-org-sub">Portal Layanan Warga &amp; Pengurus</div>
+        </div>
+      </div>
+      <div class="portal-switcher" role="tablist">
+        <button type="button" class="sync-pill-btn" id="portal-sync-btn" title="Status &amp; Sinkronisasi Cloud">⚪ Lokal</button>
+        <button type="button" class="portal-switch-btn active" data-portal-tab="warga">🏠 Portal Warga</button>
+        <button type="button" class="portal-switch-btn" data-portal-tab="admin">🔐 Portal Admin</button>
+      </div>
+    </header>
+
+    <main class="portal-main">
+      <!-- TAB 1: PORTAL WARGA -->
+      <section class="portal-panel active" id="portal-panel-warga">
+        <div class="subtabs-bar" style="margin-bottom:16px;">
+          <div class="subtabs" id="warga-subtabs">
+            <button type="button" class="tab-btn active" data-warga-subtab="tagihan">💳 Cek &amp; Bayar Tagihan</button>
+            <button type="button" class="tab-btn" data-warga-subtab="dashboard">📊 Dashboard Transparansi Kas</button>
+          </div>
+        </div>
+
+        <div id="warga-subpanel-tagihan">
+          <div class="portal-hero-card">
+            <h1>Cek &amp; Bayar Iuran Warga</h1>
+            <p class="text-muted">Masukkan Blok/No. Rumah atau Nomor HP/WhatsApp Anda untuk melihat status iuran dan membayar secara online.</p>
+            <form id="form-warga-lookup" class="portal-lookup-form">
+              <input type="text" id="warga-lookup-input" placeholder="Contoh: A-01 atau 081288001101" required />
+              <button type="submit" class="btn btn-primary">🔍 Cek Tagihan</button>
+            </form>
+          </div>
+
+          <div id="warga-portal-result"></div>
+
+          <div class="portal-info-grid" id="warga-portal-info"></div>
+        </div>
+
+        <div id="warga-subpanel-dashboard" style="display:none;">
+          <div class="portal-dash-header">
+            <div>
+              <h2>Dashboard Transparansi Keuangan RT/RW</h2>
+              <p class="text-muted" id="warga-dash-subtitle">Ringkasan kas dan kepatuhan iuran warga bulan berjalan.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="warga-dash-kpis"></div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <div>
+                <h2>Arus Kas 6 Bulan Terakhir</h2>
+                <p class="card-sub">Perbandingan pemasukan dan pengeluaran bulanan</p>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="dot dot-in"></span> Masuk</span>
+                <span class="legend-item"><span class="dot dot-out"></span> Keluar</span>
+              </div>
+            </div>
+            <div class="chart-container" id="warga-dash-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Transaksi Kas Terbaru</h2>
+                <p class="card-sub">10 aktivitas pemasukan &amp; pengeluaran terakhir</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Keterangan</th>
+                    <th>Kategori</th>
+                    <th>Metode</th>
+                    <th class="text-right">Nominal</th>
+                  </tr>
+                </thead>
+                <tbody id="warga-dash-recent-tx"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PORTAL ADMIN (LOGIN PENGURUS) -->
+      <section class="portal-panel" id="portal-panel-admin">
+        <div class="admin-login-card">
+          <div class="admin-login-header">
+            <div class="admin-login-icon">🔐</div>
+            <h2>Login Portal Admin Pengurus</h2>
+            <p class="text-muted">Masuk menggunakan akun Ketua RT, Bendahara, atau Sekretaris.</p>
+          </div>
+
+          <form id="form-admin-login">
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <input type="text" id="login-username" required placeholder="Contoh: ketua / bendahara / sekretaris" autocomplete="username" />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password / PIN</label>
+              <input type="password" id="login-password" required placeholder="Masukkan password atau PIN" autocomplete="current-password" />
+            </div>
+            <div id="login-error-msg" class="login-error" style="display:none;"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;">
+              Masuk ke Portal Admin →
+            </button>
+          </form>
+
+          <div class="demo-accounts-box">
+            <div class="demo-accounts-title">Akun Pengurus Default (Klik untuk isi otomatis):</div>
+            <div class="demo-accounts-list">
+              <button type="button" class="demo-acc-btn" data-fill-login="ketua">👑 Ketua RT (<code>ketua</code>)</button>
+              <button type="button" class="demo-acc-btn" data-fill-login="bendahara">💰 Bendahara (<code>bendahara</code>)</button>
+              <button type="button" class="demo-acc-btn" data-fill-login="sekretaris">📋 Sekretaris (<code>sekretaris</code>)</button>
+            </div>
+            <div class="text-muted" style="font-size:0.76rem; margin-top:6px;">Password default semua akun: <code>123456</code></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="app-shell" id="admin-app-shell" style="display:none;">
+    <!-- Mobile Header -->
+    <header class="mobile-topbar no-print">
+      <button type="button" class="icon-btn" id="btn-mobile-menu" aria-label="Buka Menu">☰</button>
+      <div class="mobile-brand">
+        <span class="brand-badge">🏘️</span>
+        <span id="mobile-org-title">SiWarga RT/RW</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-quick-pay-mobile">+ Iuran</button>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">🏘️</div>
+          <div>
+            <div class="brand-title" id="sidebar-org-name">RT 005 / RW 002</div>
+            <div class="brand-sub" id="sidebar-org-sub">Admin Iuran &amp; Kas</div>
+          </div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Menu Utama">
+          <button type="button" class="nav-btn active" data-view="dashboard">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="iuran">
+            <span class="nav-icon">💳</span>
+            <span>Iuran Warga</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="payment">
+            <span class="nav-icon">🔗</span>
+            <span>Payment Gateway</span>
+            <span class="nav-badge" id="nav-verify-badge" style="display:none;">0</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="kas">
+            <span class="nav-icon">📒</span>
+            <span>Buku Kas RT/RW</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="warga">
+            <span class="nav-icon">👨‍👩‍👧‍👦</span>
+            <span>Data Warga (KK)</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="pengaturan">
+            <span class="nav-icon">⚙️</span>
+            <span>Pengaturan &amp; Backup</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile-pill">
+          <div class="admin-profile-info">
+            <div class="admin-profile-name" id="sidebar-admin-name">Pengurus</div>
+            <span class="admin-role-badge" id="sidebar-admin-role">Admin</span>
+          </div>
+          <button type="button" class="btn-logout-mini" id="btn-admin-logout" title="Keluar ke Portal Warga / Login">Keluar ↪</button>
+        </div>
+        <div class="saldo-pill">
+          <div class="saldo-pill-label">Saldo Kas Saat Ini</div>
+          <div class="saldo-pill-value" id="sidebar-saldo">Rp 0</div>
+        </div>
+        <button type="button" class="sync-sidebar-btn" id="sidebar-sync-btn">⚪ Mode Lokal (Offline)</button>
+        <div class="sidebar-note">Data tersimpan di browser lokal &amp; tersinkron ke Supabase jika diaktifkan.</div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop no-print" id="sidebar-backdrop"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- ==================== VIEW: DASHBOARD ==================== -->
+      <section class="view-section active" id="view-dashboard">
+        <div class="page-header no-print">
+          <div>
+            <h1>Dashboard Keuangan &amp; Iuran</h1>
+            <p class="subtitle" id="dashboard-subtitle">Ringkasan kas dan kepatuhan iuran warga bulan berjalan.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" id="btn-dash-add-kas">+ Catat Kas</button>
+            <button type="button" class="btn btn-primary" id="btn-dash-add-iuran">+ Terima Iuran</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="dashboard-kpis"></div>
+
+        <div class="dashboard-grid">
+          <!-- Chart 6 Bulan -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Arus Kas 6 Bulan Terakhir</h2>
+                <p class="card-sub">Perbandingan pemasukan dan pengeluaran bulanan</p>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="dot dot-in"></span> Masuk</span>
+                <span class="legend-item"><span class="dot dot-out"></span> Keluar</span>
+              </div>
+            </div>
+            <div class="chart-container" id="cashflow-chart"></div>
+          </div>
+
+          <!-- Belum Bayar Bulan Ini -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Belum Bayar Bulan Ini</h2>
+                <p class="card-sub" id="unpaid-subtitle">Daftar warga yang belum melunasi iuran</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-goto="iuran">Lihat Semua →</button>
+            </div>
+            <div class="unpaid-list" id="dashboard-unpaid-list"></div>
+          </div>
+        </div>
+
+        <!-- Transaksi Terakhir -->
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-header">
+            <div>
+              <h2>Transaksi Kas Terbaru</h2>
+              <p class="card-sub">5 aktivitas pemasukan &amp; pengeluaran terakhir</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-goto="kas">Buka Buku Kas →</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Keterangan</th>
+                  <th>Kategori</th>
+                  <th>Metode</th>
+                  <th class="text-right">Nominal</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-recent-tx"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: IURAN WARGA ==================== -->
+      <section class="view-section" id="view-iuran">
+        <div class="page-header no-print">
+          <div>
+            <h1>Iuran Warga RT/RW</h1>
+            <p class="subtitle">Kelola tagihan iuran bulanan, catat pembayaran, dan cetak kuitansi resmi.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" id="btn-iuran-pay-modal">+ Catat Pembayaran Iuran</button>
+          </div>
+        </div>
+
+        <div class="subtabs-bar no-print">
+          <div class="subtabs" id="iuran-mode-tabs">
+            <button type="button" class="tab-btn active" data-mode="bulanan">📅 Status Per Bulan</button>
+            <button type="button" class="tab-btn" data-mode="matriks">📊 Matriks 12 Bulan</button>
+            <button type="button" class="tab-btn" data-mode="riwayat">🧾 Riwayat Kuitansi</button>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="card filter-card no-print">
+          <div class="filter-row">
+            <div class="form-group">
+              <label for="iuran-filter-year">Tahun</label>
+              <select id="iuran-filter-year"></select>
+            </div>
+            <div class="form-group" id="iuran-month-group">
+              <label for="iuran-filter-month">Bulan</label>
+              <select id="iuran-filter-month"></select>
+            </div>
+            <div class="form-group">
+              <label for="iuran-filter-rt">Filter RT</label>
+              <select id="iuran-filter-rt">
+                <option value="all">Semua RT</option>
+              </select>
+            </div>
+            <div class="form-group" id="iuran-status-group">
+              <label for="iuran-filter-status">Status</label>
+              <select id="iuran-filter-status">
+                <option value="all">Semua Status</option>
+                <option value="unpaid">Belum Bayar</option>
+                <option value="paid">Sudah Lunas</option>
+                <option value="exempt">Dibebaskan</option>
+              </select>
+            </div>
+            <div class="form-group grow">
+              <label for="iuran-search">Cari Warga / Blok</label>
+              <input type="search" id="iuran-search" placeholder="Ketik nama kepala keluarga atau no. rumah..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode: Bulanan -->
+        <div id="iuran-panel-bulanan" class="card">
+          <div class="summary-strip" id="iuran-month-summary"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Blok / Rumah</th>
+                  <th>Nama Kepala Keluarga</th>
+                  <th>RT</th>
+                  <th>Nominal Iuran</th>
+                  <th>Status</th>
+                  <th>Tgl Bayar / Metode</th>
+                  <th class="text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="iuran-bulanan-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Mode: Matriks 12 Bulan -->
+        <div id="iuran-panel-matriks" class="card" style="display:none;">
+          <div class="card-header">
+            <div>
+              <h2>Matriks Iuran Tahun <span id="matrix-year-label"></span></h2>
+              <p class="card-sub">Klik sel bulan untuk mencatat pembayaran atau melihat kuitansi</p>
+            </div>
+            <div class="matrix-legend">
+              <span class="badge badge-success">✓ Lunas</span>
+              <span class="badge badge-danger">• Belum</span>
+              <span class="badge badge-neutral">— Bebas</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table matrix-table" id="iuran-matrix-table">
+              <thead>
+                <tr>
+                  <th class="sticky-col">Warga / Rumah</th>
+                  <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th>
+                  <th>Mei</th><th>Jun</th><th>Jul</th><th>Agu</th>
+                  <th>Sep</th><th>Okt</th><th>Nov</th><th>Des</th>
+                </tr>
+              </thead>
+              <tbody id="iuran-matrix-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Mode: Riwayat Kuitansi -->
+        <div id="iuran-panel-riwayat" class="card" style="display:none;">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. Kuitansi</th>
+                  <th>Tanggal Bayar</th>
+                  <th>Warga / Blok</th>
+                  <th>Periode Bulan</th>
+                  <th>Metode</th>
+                  <th class="text-right">Total</th>
+                  <th class="text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="iuran-riwayat-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PAYMENT GATEWAY ==================== -->
+      <section class="view-section" id="view-payment">
+        <div class="page-header no-print">
+          <div>
+            <h1>Payment Gateway &amp; Tagihan Online</h1>
+            <p class="subtitle">Kelola link pembayaran QRIS / Transfer Bank untuk warga, kirim via WhatsApp, dan verifikasi bukti bayar.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" id="btn-pg-settings">⚙️ Atur QRIS &amp; Rekening</button>
+            <button type="button" class="btn btn-primary" id="btn-pg-create-invoice">+ Buat Link Tagihan</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid no-print" id="pg-kpis"></div>
+
+        <div class="card filter-card no-print">
+          <div class="filter-row">
+            <div class="form-group">
+              <label for="pg-filter-status">Status Tagihan</label>
+              <select id="pg-filter-status">
+                <option value="all">Semua Status</option>
+                <option value="pending">Menunggu Bayar</option>
+                <option value="waiting_verification">Perlu Verifikasi</option>
+                <option value="paid">Lunas</option>
+                <option value="rejected">Ditolak</option>
+              </select>
+            </div>
+            <div class="form-group grow">
+              <label for="pg-search">Cari No. Invoice / Warga / Blok</label>
+              <input type="search" id="pg-search" placeholder="Ketik nomor invoice, nama warga, atau blok rumah..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. Invoice</th>
+                  <th>Warga / Blok</th>
+                  <th>Periode</th>
+                  <th>Total Tagihan</th>
+                  <th>Status</th>
+                  <th>Bukti / Metode</th>
+                  <th class="text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="pg-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: BUKU KAS ==================== -->
+      <section class="view-section" id="view-kas">
+        <div class="page-header no-print">
+          <div>
+            <h1>Buku Kas Keuangan RT/RW</h1>
+            <p class="subtitle">Catat semua pemasukan &amp; pengeluaran kas, pantau saldo berjalan, dan cetak laporan.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" id="btn-export-kas-csv">📥 Export CSV</button>
+            <button type="button" class="btn btn-secondary" id="btn-print-kas-report">🖨️ Cetak Laporan</button>
+            <button type="button" class="btn btn-primary" id="btn-add-kas">+ Tambah Transaksi</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid kpi-grid-3 no-print" id="kas-kpis"></div>
+
+        <div class="card filter-card no-print">
+          <div class="filter-row">
+            <div class="form-group">
+              <label for="kas-filter-period">Periode Bulan</label>
+              <input type="month" id="kas-filter-period" />
+            </div>
+            <div class="form-group">
+              <label for="kas-filter-type">Jenis</label>
+              <select id="kas-filter-type">
+                <option value="all">Semua Jenis</option>
+                <option value="in">Pemasukan (+)</option>
+                <option value="out">Pengeluaran (-)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="kas-filter-cat">Kategori</label>
+              <select id="kas-filter-cat">
+                <option value="all">Semua Kategori</option>
+              </select>
+            </div>
+            <div class="form-group grow">
+              <label for="kas-search">Cari Keterangan</label>
+              <input type="search" id="kas-search" placeholder="Cari uraian transaksi..." />
+            </div>
+            <div class="form-group align-end">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-kas-reset-filter">Reset Filter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Uraian / Keterangan</th>
+                  <th>Kategori</th>
+                  <th>Metode</th>
+                  <th class="text-right">Pemasukan</th>
+                  <th class="text-right">Pengeluaran</th>
+                  <th class="text-right">Saldo</th>
+                  <th class="text-right no-print">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="kas-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: DATA WARGA ==================== -->
+      <section class="view-section" id="view-warga">
+        <div class="page-header no-print">
+          <div>
+            <h1>Data Warga &amp; Kartu Keluarga</h1>
+            <p class="subtitle">Kelola daftar rumah/KK sebagai dasar penagihan iuran dan kontak pengingat WhatsApp.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" id="btn-add-warga">+ Tambah Warga / KK</button>
+          </div>
+        </div>
+
+        <div class="card filter-card no-print">
+          <div class="filter-row">
+            <div class="form-group">
+              <label for="warga-filter-rt">Filter RT</label>
+              <select id="warga-filter-rt">
+                <option value="all">Semua RT</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="warga-filter-hunian">Status Hunian</label>
+              <select id="warga-filter-hunian">
+                <option value="all">Semua Status</option>
+                <option value="Tetap">Warga Tetap</option>
+                <option value="Kontrak">Kontrak / Kos</option>
+                <option value="Kosong">Rumah Kosong</option>
+              </select>
+            </div>
+            <div class="form-group grow">
+              <label for="warga-search">Cari Nama / Blok / No. HP</label>
+              <input type="search" id="warga-search" placeholder="Ketik nama, blok rumah, atau nomor WA..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Blok / No. Rumah</th>
+                  <th>Nama Kepala Keluarga</th>
+                  <th>RT</th>
+                  <th>No. HP / WA</th>
+                  <th>Status Hunian</th>
+                  <th>Tarif Iuran</th>
+                  <th class="text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="warga-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PENGATURAN & BACKUP ==================== -->
+      <section class="view-section" id="view-pengaturan">
+        <div class="page-header no-print">
+          <div>
+            <h1>Pengaturan RT/RW &amp; Backup Data</h1>
+            <p class="subtitle">Atur identitas pengurus, rincian tarif iuran bulanan, dan cadangkan data aplikasi.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <form class="card" id="form-settings">
+            <h2>Identitas Pengurus &amp; Kuitansi</h2>
+            <p class="card-sub" style="margin-bottom:16px;">Informasi ini akan tampil di header aplikasi, kuitansi iuran, dan laporan kas.</p>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="set-rt">Nomor RT</label>
+                <input type="text" id="set-rt" required placeholder="Contoh: RT 005" />
+              </div>
+              <div class="form-group">
+                <label for="set-rw">Nomor RW</label>
+                <input type="text" id="set-rw" required placeholder="Contoh: RW 002" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="set-lingkungan">Nama Perumahan / Lingkungan</label>
+              <input type="text" id="set-lingkungan" required placeholder="Contoh: Perumahan Griya Asri" />
+            </div>
+
+            <div class="form-group">
+              <label for="set-wilayah">Kelurahan &amp; Kecamatan</label>
+              <input type="text" id="set-wilayah" placeholder="Contoh: Kel. Sukamaju, Kec. Cilodong, Depok" />
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="set-ketua">Nama Ketua RT/RW</label>
+                <input type="text" id="set-ketua" required />
+              </div>
+              <div class="form-group">
+                <label for="set-bendahara">Nama Bendahara</label>
+                <input type="text" id="set-bendahara" required />
+              </div>
+            </div>
+
+            <hr class="divider" />
+            <h3>Rincian Tarif Iuran Bulanan Default</h3>
+            <p class="card-sub" style="margin-bottom:12px;">Total iuran per KK otomatis dijumlahkan dari komponen berikut:</p>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="set-fee-keamanan">Keamanan (Rp)</label>
+                <input type="number" id="set-fee-keamanan" min="0" step="1000" required />
+              </div>
+              <div class="form-group">
+                <label for="set-fee-kebersihan">Kebersihan (Rp)</label>
+                <input type="number" id="set-fee-kebersihan" min="0" step="1000" required />
+              </div>
+              <div class="form-group">
+                <label for="set-fee-kas">Kas Sosial/RT (Rp)</label>
+                <input type="number" id="set-fee-kas" min="0" step="1000" required />
+              </div>
+            </div>
+
+            <div class="total-fee-banner">
+              <span>Total Iuran Bulanan Default:</span>
+              <strong id="set-fee-total">Rp 0</strong>
+            </div>
+
+            <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">💾 Simpan Pengaturan</button>
+            </div>
+          </form>
+
+          <div class="card">
+            <h2>Backup &amp; Pulihkan Data (JSON)</h2>
+            <p class="card-sub" style="margin-bottom:16px;">Simpan salinan data warga, iuran, dan buku kas ke file komputer Anda agar aman.</p>
+
+            <div class="backup-box">
+              <div>
+                <strong>Export Backup Data</strong>
+                <p class="text-muted">Unduh seluruh data dalam format <code>.json</code>.</p>
+              </div>
+              <button type="button" class="btn btn-secondary" id="btn-backup-export">📥 Unduh JSON</button>
+            </div>
+
+            <div class="backup-box">
+              <div>
+                <strong>Import / Pulihkan Data</strong>
+                <p class="text-muted">Unggah file backup <code>.json</code> untuk mengembalikan data.</p>
+              </div>
+              <label class="btn btn-secondary" style="cursor:pointer;">
+                📤 Pilih File JSON
+                <input type="file" id="input-backup-import" accept=".json" hidden />
+              </label>
+            </div>
+
+            <hr class="divider" />
+            <div class="danger-zone">
+              <div>
+                <strong>Reset Data Contoh</strong>
+                <p class="text-muted">Mengembalikan data ke data simulasi awal (menghapus data yang ada saat ini).</p>
+              </div>
+              <button type="button" class="btn btn-danger" id="btn-reset-demo">🔄 Reset Data Awal</button>
+            </div>
+          </div>
+
+          <form class="card pg-settings-card" id="form-pg-settings">
+            <h2>Pengaturan Payment Gateway (QRIS &amp; Transfer)</h2>
+            <p class="card-sub" style="margin-bottom:16px;">Konfigurasi QRIS statis dan rekening tujuan yang ditampilkan di halaman link tagihan warga.</p>
+
+            <div class="pg-config-grid">
+              <div>
+                <div class="form-group">
+                  <label>Gambar QRIS Statis RT/RW</label>
+                  <div class="qris-upload-box" id="qris-preview-box">
+                    <div class="text-muted" style="font-size:0.82rem;">Belum ada gambar QRIS diunggah</div>
+                  </div>
+                  <div class="qris-upload-actions">
+                    <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                      📷 Unggah Gambar QRIS
+                      <input type="file" id="set-pg-qris-file" accept="image/*" hidden />
+                    </label>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-pg-remove-qris" style="display:none;">Hapus QRIS</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="set-pg-merchant">Nama Merchant QRIS</label>
+                  <input type="text" id="set-pg-merchant" placeholder="Contoh: KAS RT 005 RW 002 GRIYA ASRI" />
+                </div>
+                <div class="form-group">
+                  <label for="set-pg-nmid">NMID / Keterangan Tambahan (Opsional)</label>
+                  <input type="text" id="set-pg-nmid" placeholder="Contoh: ID1020012345678" />
+                </div>
+              </div>
+
+              <div>
+                <div class="form-group">
+                  <label for="set-pg-bank">Nama Bank Tujuan</label>
+                  <input type="text" id="set-pg-bank" placeholder="Contoh: BCA / Mandiri / BRI / BSI" />
+                </div>
+                <div class="form-group">
+                  <label for="set-pg-account">Nomor Rekening</label>
+                  <input type="text" id="set-pg-account" placeholder="Contoh: 5430881234" />
+                </div>
+                <div class="form-group">
+                  <label for="set-pg-holder">Atas Nama Rekening</label>
+                  <input type="text" id="set-pg-holder" placeholder="Contoh: Ratna Dewi (Bendahara RT 005)" />
+                </div>
+                <div class="form-group">
+                  <label for="set-pg-ewallet">Info E-Wallet (Opsional)</label>
+                  <input type="text" id="set-pg-ewallet" placeholder="Contoh: GoPay / OVO / DANA: 0812-8800-1100" />
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">💾 Simpan Pengaturan Payment</button>
+            </div>
+          </form>
+
+          <div class="card pg-settings-card" id="admin-accounts-card">
+            <div class="card-header">
+              <div>
+                <h2>Manajemen Akun Pengurus (Multi-Role)</h2>
+                <p class="card-sub">Kelola akses login Portal Admin untuk Ketua RT, Bendahara, dan Sekretaris.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-admin-user">+ Tambah Pengurus</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama Pengurus</th>
+                    <th>Username</th>
+                    <th>Role / Jabatan</th>
+                    <th>Hak Akses</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <form class="card pg-settings-card" id="form-supabase-settings">
+            <div class="card-header">
+              <div>
+                <h2>☁️ Database Online &amp; Sinkronisasi Real-Time (Supabase)</h2>
+                <p class="card-sub">Hubungkan ke Supabase agar data Portal Warga, Payment Gateway, dan Portal Admin tersinkronisasi antar perangkat.</p>
+              </div>
+              <span class="badge badge-neutral" id="sb-status-badge">Belum Terhubung</span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="sb-url">Supabase Project URL</label>
+                <input type="url" id="sb-url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+              </div>
+              <div class="form-group">
+                <label for="sb-key">Supabase Anon Public Key</label>
+                <input type="password" id="sb-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+              </div>
+            </div>
+
+            <div class="sb-actions-row">
+              <button type="submit" class="btn btn-primary">💾 Simpan &amp; Tes Koneksi</button>
+              <button type="button" class="btn btn-secondary" id="btn-sb-pull">⬇️ Tarik dari Cloud</button>
+              <button type="button" class="btn btn-secondary" id="btn-sb-push">⬆️ Kirim Lokal ke Cloud</button>
+              <button type="button" class="btn btn-ghost" id="btn-sb-disconnect">🔌 Putuskan</button>
+            </div>
+
+            <details class="sb-sql-details">
+              <summary>📘 Panduan Setup 1 Menit (Klik untuk lihat SQL Tabel Supabase)</summary>
+              <p class="text-muted" style="font-size:0.82rem; margin:8px 0;">
+                1. Buat proyek gratis di <strong>supabase.com</strong>.<br/>
+                2. Buka menu <strong>SQL Editor</strong> → klik <strong>New query</strong> → tempel SQL berikut lalu klik <strong>Run</strong>:<br/>
+                3. Salin <strong>Project URL</strong> &amp; <strong>anon public key</strong> dari menu <strong>Project Settings → API</strong> ke kolom di atas.
+              </p>
+              <pre class="sb-sql-code" id="sb-sql-code">CREATE TABLE IF NOT EXISTS siwarga_state (
+  id TEXT PRIMARY KEY,
+  data JSONB NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+ALTER TABLE siwarga_state ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow public access" ON siwarga_state
+  FOR ALL USING (true) WITH CHECK (true);</pre>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-sb-sql" style="margin-top:8px;">📋 Salin SQL</button>
+            </details>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: CATAT PEMBAYARAN IURAN ==================== -->
+  <div class="modal-overlay no-print" id="modal-pay-iuran">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Catat Pembayaran Iuran Warga</h3>
+        <button type="button" class="modal-close" data-close="modal-pay-iuran">&times;</button>
+      </div>
+      <form id="form-pay-iuran">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="pay-warga">Pilih Warga / Blok Rumah</label>
+            <select id="pay-warga" required></select>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="pay-year">Tahun</label>
+              <select id="pay-year" required></select>
+            </div>
+            <div class="form-group">
+              <label for="pay-date">Tanggal Bayar</label>
+              <input type="date" id="pay-date" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Pilih Bulan yang Dibayar <span class="text-muted">(bisa pilih lebih dari 1 bulan)</span></label>
+            <div class="month-picker-grid" id="pay-months-grid"></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="pay-method">Metode Pembayaran</label>
+              <select id="pay-method" required>
+                <option value="Tunai">Tunai</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="QRIS">QRIS</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pay-amount-per-month">Tarif per Bulan (Rp)</label>
+              <input type="number" id="pay-amount-per-month" min="0" step="1000" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pay-note">Catatan (Opsional)</label>
+            <input type="text" id="pay-note" placeholder="Contoh: Titip via satpam / lunas sekalian 3 bulan" />
+          </div>
+
+          <div class="pay-summary-box">
+            <span>Total Pembayaran (<span id="pay-count-months">0</span> bulan):</span>
+            <strong id="pay-total-amount">Rp 0</strong>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-pay-iuran">Batal</button>
+          <button type="submit" class="btn btn-primary">💾 Simpan &amp; Buat Kuitansi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TAMBAH/EDIT TRANSAKSI KAS ==================== -->
+  <div class="modal-overlay no-print" id="modal-kas">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-kas-title">Tambah Transaksi Kas</h3>
+        <button type="button" class="modal-close" data-close="modal-kas">&times;</button>
+      </div>
+      <form id="form-kas">
+        <input type="hidden" id="kas-id" />
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="kas-type">Jenis Transaksi</label>
+              <select id="kas-type" required>
+                <option value="in">Pemasukan (+)</option>
+                <option value="out">Pengeluaran (-)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="kas-date">Tanggal</label>
+              <input type="date" id="kas-date" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="kas-category">Kategori</label>
+              <select id="kas-category" required></select>
+            </div>
+            <div class="form-group">
+              <label for="kas-method">Metode</label>
+              <select id="kas-method" required>
+                <option value="Tunai">Tunai</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="QRIS">QRIS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="kas-amount">Nominal (Rp)</label>
+            <input type="number" id="kas-amount" min="100" step="500" required placeholder="Contoh: 150000" />
+          </div>
+
+          <div class="form-group">
+            <label for="kas-desc">Uraian / Keterangan</label>
+            <input type="text" id="kas-desc" required placeholder="Contoh: Bayar honor satpam bulan berjalan / Pembelian lampu jalan" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-kas">Batal</button>
+          <button type="submit" class="btn btn-primary">💾 Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TAMBAH/EDIT WARGA ==================== -->
+  <div class="modal-overlay no-print" id="modal-warga">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-warga-title">Tambah Data Warga / KK</h3>
+        <button type="button" class="modal-close" data-close="modal-warga">&times;</button>
+      </div>
+      <form id="form-warga">
+        <input type="hidden" id="warga-id" />
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="warga-blok">Blok / No. Rumah</label>
+              <input type="text" id="warga-blok" required placeholder="Contoh: A-12" />
+            </div>
+            <div class="form-group">
+              <label for="warga-rt">RT</label>
+              <input type="text" id="warga-rt" required placeholder="Contoh: RT 005" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="warga-nama">Nama Kepala Keluarga</label>
+            <input type="text" id="warga-nama" required placeholder="Contoh: Bpk. Hendra Wijaya" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="warga-hp">No. HP / WhatsApp</label>
+              <input type="tel" id="warga-hp" placeholder="Contoh: 081234567890" />
+            </div>
+            <div class="form-group">
+              <label for="warga-hunian">Status Hunian</label>
+              <select id="warga-hunian" required>
+                <option value="Tetap">Warga Tetap</option>
+                <option value="Kontrak">Kontrak / Kos</option>
+                <option value="Kosong">Rumah Kosong</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="warga-wajib">Kewajiban Iuran</label>
+              <select id="warga-wajib" required>
+                <option value="wajib">Wajib Iuran</option>
+                <option value="bebas">Dibebaskan (Rumah Kosong / Khusus)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="warga-tarif">Tarif Khusus (Opsional, Rp)</label>
+              <input type="number" id="warga-tarif" min="0" step="1000" placeholder="Kosongkan = tarif default" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-warga">Batal</button>
+          <button type="submit" class="btn btn-primary">💾 Simpan Data Warga</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KUITANSI / PRINT AREA ==================== -->
+  <div class="modal-overlay" id="modal-receipt">
+    <div class="modal modal-lg">
+      <div class="modal-header no-print">
+        <h3>Kuitansi Pembayaran Iuran</h3>
+        <button type="button" class="modal-close" data-close="modal-receipt">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="receipt-print-area" class="print-document"></div>
+      </div>
+      <div class="modal-footer no-print">
+        <button type="button" class="btn btn-ghost" data-close="modal-receipt">Tutup</button>
+        <button type="button" class="btn btn-primary" id="btn-print-receipt-now">🖨️ Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BUAT LINK TAGIHAN ONLINE ==================== -->
+  <div class="modal-overlay no-print" id="modal-create-invoice">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Buat Link Tagihan Online</h3>
+        <button type="button" class="modal-close" data-close="modal-create-invoice">&times;</button>
+      </div>
+      <form id="form-create-invoice">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="inv-warga">Pilih Warga / Blok Rumah</label>
+            <select id="inv-warga" required></select>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="inv-year">Tahun</label>
+              <select id="inv-year" required></select>
+            </div>
+            <div class="form-group">
+              <label for="inv-due">Jatuh Tempo</label>
+              <input type="date" id="inv-due" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Pilih Bulan Tagihan <span class="text-muted">(bisa lebih dari 1 bulan)</span></label>
+            <div class="month-picker-grid" id="inv-months-grid"></div>
+          </div>
+          <div class="form-group">
+            <label for="inv-amount-per-month">Tarif per Bulan (Rp)</label>
+            <input type="number" id="inv-amount-per-month" min="0" step="1000" required />
+          </div>
+          <div class="pay-summary-box">
+            <span>Total Tagihan (<span id="inv-count-months">0</span> bulan):</span>
+            <strong id="inv-total-amount">Rp 0</strong>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-create-invoice">Batal</button>
+          <button type="submit" class="btn btn-primary">🔗 Buat Tagihan &amp; Link Bayar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VERIFIKASI BUKTI BAYAR ==================== -->
+  <div class="modal-overlay no-print" id="modal-verify-proof">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Verifikasi Bukti Pembayaran</h3>
+        <button type="button" class="modal-close" data-close="modal-verify-proof">&times;</button>
+      </div>
+      <div class="modal-body" id="verify-proof-body"></div>
+      <div class="modal-footer" id="verify-proof-footer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TAMBAH/EDIT AKUN PENGURUS ==================== -->
+  <div class="modal-overlay no-print" id="modal-admin-user">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-admin-user-title">Tambah Akun Pengurus</h3>
+        <button type="button" class="modal-close" data-close="modal-admin-user">&times;</button>
+      </div>
+      <form id="form-admin-user">
+        <input type="hidden" id="adm-id" />
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="adm-nama">Nama Lengkap</label>
+            <input type="text" id="adm-nama" required placeholder="Contoh: Ibu Ratna Dewi" />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="adm-username">Username</label>
+              <input type="text" id="adm-username" required placeholder="Contoh: bendahara2" />
+            </div>
+            <div class="form-group">
+              <label for="adm-role">Role / Jabatan</label>
+              <select id="adm-role" required>
+                <option value="Ketua RT">Ketua RT (Akses Penuh)</option>
+                <option value="Bendahara">Bendahara (Keuangan &amp; Verifikasi)</option>
+                <option value="Sekretaris">Sekretaris (Data Warga &amp; Tagihan)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adm-password">Password / PIN Baru</label>
+            <input type="password" id="adm-password" placeholder="Kosongkan jika tidak ingin mengubah password" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-admin-user">Batal</button>
+          <button type="submit" class="btn btn-primary">💾 Simpan Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PORTAL PEMBAYARAN WARGA (CHECKOUT) ==================== -->
+  <div class="checkout-portal no-print" id="checkout-portal" style="display:none;">
+    <div class="checkout-container" id="checkout-container"></div>
+  </div>
+
+  <!-- ==================== PRINT-ONLY LAPORAN KAS ==================== -->
+  <div id="kas-print-area" class="print-only-report"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container no-print"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
