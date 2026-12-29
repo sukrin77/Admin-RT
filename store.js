@@ -281,6 +281,13 @@
     sessionStorage.removeItem(SESSION_KEY);
   }
 
+  function normalizeSupabaseUrl(url) {
+    return String(url || '')
+      .trim()
+      .replace(/\/rest\/v1\/?$/i, '')
+      .replace(/\/+$/, '');
+  }
+
   function getSupabaseConfig() {
     try {
       const raw = localStorage.getItem(SUPABASE_CONFIG_KEY);
@@ -289,7 +296,7 @@
       if (cfg.disabled) return null;
       if (!cfg.url || !cfg.anonKey) return { ...DEFAULT_SUPABASE_CONFIG };
       return {
-        url: cfg.url.replace(/\/+$/, ''),
+        url: normalizeSupabaseUrl(cfg.url),
         anonKey: cfg.anonKey.trim()
       };
     } catch (e) {
@@ -299,7 +306,7 @@
 
   function saveSupabaseConfig(url, anonKey) {
     const clean = {
-      url: String(url || '').trim().replace(/\/+$/, ''),
+      url: normalizeSupabaseUrl(url),
       anonKey: String(anonKey || '').trim(),
       disabled: false
     };
@@ -321,7 +328,7 @@
   }
 
   async function testSupabaseConnection(url, anonKey) {
-    const cleanUrl = String(url || '').trim().replace(/\/+$/, '');
+    const cleanUrl = normalizeSupabaseUrl(url);
     const cleanKey = String(anonKey || '').trim();
     if (!cleanUrl || !cleanKey) throw new Error('URL dan Publishable / Anon Key wajib diisi.');
     const res = await fetch(`${cleanUrl}/rest/v1/siwarga_state?select=id&limit=1`, {
