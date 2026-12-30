@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,9 +13,11 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
+
 <body>
   <!-- ==================== PORTAL GATE (WARGA & LOGIN ADMIN) ==================== -->
   <div class="portal-gate no-print" id="portal-gate">
@@ -22,12 +25,13 @@
       <div class="portal-brand">
         <div class="brand-logo" aria-hidden="true">🏘️</div>
         <div>
-          <div class="portal-brand-title" id="portal-org-name">SiWarga RT 005 / RW 002</div>
+          <div class="portal-brand-title" id="portal-org-name">SiWarga RT 05 / RW 11</div>
           <div class="portal-brand-sub" id="portal-org-sub">Portal Layanan Warga &amp; Pengurus</div>
         </div>
       </div>
       <div class="portal-switcher" role="tablist">
-        <button type="button" class="sync-pill-btn" id="portal-sync-btn" title="Status &amp; Sinkronisasi Cloud">⚪ Lokal</button>
+        <button type="button" class="sync-pill-btn" id="portal-sync-btn" title="Status &amp; Sinkronisasi Cloud">⚪
+          Lokal</button>
         <button type="button" class="portal-switch-btn active" data-portal-tab="warga">🏠 Portal Warga</button>
         <button type="button" class="portal-switch-btn" data-portal-tab="admin">🔐 Portal Admin</button>
       </div>
@@ -46,7 +50,8 @@
         <div id="warga-subpanel-tagihan">
           <div class="portal-hero-card">
             <h1>Cek &amp; Bayar Iuran Warga</h1>
-            <p class="text-muted">Masukkan Blok/No. Rumah atau Nomor HP/WhatsApp Anda untuk melihat status iuran dan membayar secara online.</p>
+            <p class="text-muted">Masukkan Blok/No. Rumah atau Nomor HP/WhatsApp Anda untuk melihat status iuran dan
+              membayar secara online.</p>
             <form id="form-warga-lookup" class="portal-lookup-form">
               <input type="text" id="warga-lookup-input" placeholder="Contoh: A-01 atau 081288001101" required />
               <button type="submit" class="btn btn-primary">🔍 Cek Tagihan</button>
@@ -119,11 +124,13 @@
           <form id="form-admin-login">
             <div class="form-group">
               <label for="login-username">Username</label>
-              <input type="text" id="login-username" required placeholder="Contoh: ketua / bendahara / sekretaris" autocomplete="username" />
+              <input type="text" id="login-username" required placeholder="Contoh: ketua / bendahara / sekretaris"
+                autocomplete="username" />
             </div>
             <div class="form-group">
               <label for="login-password">Password / PIN</label>
-              <input type="password" id="login-password" required placeholder="Masukkan password atau PIN" autocomplete="current-password" />
+              <input type="password" id="login-password" required placeholder="Masukkan password atau PIN"
+                autocomplete="current-password" />
             </div>
             <div id="login-error-msg" class="login-error" style="display:none;"></div>
             <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;">
@@ -134,11 +141,14 @@
           <div class="demo-accounts-box">
             <div class="demo-accounts-title">Akun Pengurus Default (Klik untuk isi otomatis):</div>
             <div class="demo-accounts-list">
-              <button type="button" class="demo-acc-btn" data-fill-login="ketua">👑 Ketua RT (<code>ketua</code>)</button>
-              <button type="button" class="demo-acc-btn" data-fill-login="bendahara">💰 Bendahara (<code>bendahara</code>)</button>
-              <button type="button" class="demo-acc-btn" data-fill-login="sekretaris">📋 Sekretaris (<code>sekretaris</code>)</button>
+              <button type="button" class="demo-acc-btn" data-fill-login="ketua">👑 Ketua RT
+                (<code>ketua</code>)</button>
+              <button type="button" class="demo-acc-btn" data-fill-login="bendahara">💰 Bendahara
+                (<code>bendahara</code>)</button>
+              <button type="button" class="demo-acc-btn" data-fill-login="sekretaris">📋 Sekretaris
+                (<code>sekretaris</code>)</button>
             </div>
-            <div class="text-muted" style="font-size:0.76rem; margin-top:6px;">Password default semua akun: <code>123456</code></div>
+
           </div>
         </div>
       </section>
@@ -202,7 +212,8 @@
             <div class="admin-profile-name" id="sidebar-admin-name">Pengurus</div>
             <span class="admin-role-badge" id="sidebar-admin-role">Admin</span>
           </div>
-          <button type="button" class="btn-logout-mini" id="btn-admin-logout" title="Keluar ke Portal Warga / Login">Keluar ↪</button>
+          <button type="button" class="btn-logout-mini" id="btn-admin-logout"
+            title="Keluar ke Portal Warga / Login">Keluar ↪</button>
         </div>
         <div class="saldo-pill">
           <div class="saldo-pill-label">Saldo Kas Saat Ini</div>
@@ -379,9 +390,18 @@
               <thead>
                 <tr>
                   <th class="sticky-col">Warga / Rumah</th>
-                  <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th>
-                  <th>Mei</th><th>Jun</th><th>Jul</th><th>Agu</th>
-                  <th>Sep</th><th>Okt</th><th>Nov</th><th>Des</th>
+                  <th>Jan</th>
+                  <th>Feb</th>
+                  <th>Mar</th>
+                  <th>Apr</th>
+                  <th>Mei</th>
+                  <th>Jun</th>
+                  <th>Jul</th>
+                  <th>Agu</th>
+                  <th>Sep</th>
+                  <th>Okt</th>
+                  <th>Nov</th>
+                  <th>Des</th>
                 </tr>
               </thead>
               <tbody id="iuran-matrix-tbody"></tbody>
@@ -415,7 +435,8 @@
         <div class="page-header no-print">
           <div>
             <h1>Payment Gateway &amp; Tagihan Online</h1>
-            <p class="subtitle">Kelola link pembayaran QRIS / Transfer Bank untuk warga, kirim via WhatsApp, dan verifikasi bukti bayar.</p>
+            <p class="subtitle">Kelola link pembayaran QRIS / Transfer Bank untuk warga, kirim via WhatsApp, dan
+              verifikasi bukti bayar.</p>
           </div>
           <div class="header-actions">
             <button type="button" class="btn btn-secondary" id="btn-pg-settings">⚙️ Atur QRIS &amp; Rekening</button>
@@ -469,7 +490,8 @@
         <div class="page-header no-print">
           <div>
             <h1>Buku Kas Keuangan RT/RW</h1>
-            <p class="subtitle">Catat semua pemasukan &amp; pengeluaran kas, pantau saldo berjalan, dan cetak laporan.</p>
+            <p class="subtitle">Catat semua pemasukan &amp; pengeluaran kas, pantau saldo berjalan, dan cetak laporan.
+            </p>
           </div>
           <div class="header-actions">
             <button type="button" class="btn btn-secondary" id="btn-export-kas-csv">📥 Export CSV</button>
@@ -599,7 +621,8 @@
         <div class="settings-grid">
           <form class="card" id="form-settings">
             <h2>Identitas Pengurus &amp; Kuitansi</h2>
-            <p class="card-sub" style="margin-bottom:16px;">Informasi ini akan tampil di header aplikasi, kuitansi iuran, dan laporan kas.</p>
+            <p class="card-sub" style="margin-bottom:16px;">Informasi ini akan tampil di header aplikasi, kuitansi
+              iuran, dan laporan kas.</p>
 
             <div class="form-grid-2">
               <div class="form-group">
@@ -635,7 +658,8 @@
 
             <hr class="divider" />
             <h3>Rincian Tarif Iuran Bulanan Default</h3>
-            <p class="card-sub" style="margin-bottom:12px;">Total iuran per KK otomatis dijumlahkan dari komponen berikut:</p>
+            <p class="card-sub" style="margin-bottom:12px;">Total iuran per KK otomatis dijumlahkan dari komponen
+              berikut:</p>
 
             <div class="form-grid-3">
               <div class="form-group">
@@ -664,7 +688,8 @@
 
           <div class="card">
             <h2>Backup &amp; Pulihkan Data (JSON)</h2>
-            <p class="card-sub" style="margin-bottom:16px;">Simpan salinan data warga, iuran, dan buku kas ke file komputer Anda agar aman.</p>
+            <p class="card-sub" style="margin-bottom:16px;">Simpan salinan data warga, iuran, dan buku kas ke file
+              komputer Anda agar aman.</p>
 
             <div class="backup-box">
               <div>
@@ -697,7 +722,8 @@
 
           <form class="card pg-settings-card" id="form-pg-settings">
             <h2>Pengaturan Payment Gateway (QRIS &amp; Transfer)</h2>
-            <p class="card-sub" style="margin-bottom:16px;">Konfigurasi QRIS statis dan rekening tujuan yang ditampilkan di halaman link tagihan warga.</p>
+            <p class="card-sub" style="margin-bottom:16px;">Konfigurasi QRIS statis dan rekening tujuan yang ditampilkan
+              di halaman link tagihan warga.</p>
 
             <div class="pg-config-grid">
               <div>
@@ -711,7 +737,8 @@
                       📷 Unggah Gambar QRIS
                       <input type="file" id="set-pg-qris-file" accept="image/*" hidden />
                     </label>
-                    <button type="button" class="btn btn-ghost btn-sm" id="btn-pg-remove-qris" style="display:none;">Hapus QRIS</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-pg-remove-qris"
+                      style="display:none;">Hapus QRIS</button>
                   </div>
                 </div>
                 <div class="form-group">
@@ -777,7 +804,8 @@
             <div class="card-header">
               <div>
                 <h2>☁️ Database Online &amp; Sinkronisasi Real-Time (Supabase)</h2>
-                <p class="card-sub">Hubungkan ke Supabase agar data Portal Warga, Payment Gateway, dan Portal Admin tersinkronisasi antar perangkat.</p>
+                <p class="card-sub">Hubungkan ke Supabase agar data Portal Warga, Payment Gateway, dan Portal Admin
+                  tersinkronisasi antar perangkat.</p>
               </div>
               <span class="badge badge-neutral" id="sb-status-badge">Belum Terhubung</span>
             </div>
@@ -803,9 +831,11 @@
             <details class="sb-sql-details">
               <summary>📘 Panduan Setup 1 Menit (Klik untuk lihat SQL Tabel Supabase)</summary>
               <p class="text-muted" style="font-size:0.82rem; margin:8px 0;">
-                1. Buat proyek gratis di <strong>supabase.com</strong>.<br/>
-                2. Buka menu <strong>SQL Editor</strong> → klik <strong>New query</strong> → tempel SQL berikut lalu klik <strong>Run</strong>:<br/>
-                3. Salin <strong>Project URL</strong> &amp; <strong>anon public key</strong> dari menu <strong>Project Settings → API</strong> ke kolom di atas.
+                1. Buat proyek gratis di <strong>supabase.com</strong>.<br />
+                2. Buka menu <strong>SQL Editor</strong> → klik <strong>New query</strong> → tempel SQL berikut lalu
+                klik <strong>Run</strong>:<br />
+                3. Salin <strong>Project URL</strong> &amp; <strong>anon public key</strong> dari menu <strong>Project
+                  Settings → API</strong> ke kolom di atas.
               </p>
               <pre class="sb-sql-code" id="sb-sql-code">CREATE TABLE IF NOT EXISTS siwarga_state (
   id TEXT PRIMARY KEY,
@@ -814,8 +844,10 @@
 );
 ALTER TABLE siwarga_state ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Allow public access" ON siwarga_state
-  FOR ALL USING (true) WITH CHECK (true);</pre>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-sb-sql" style="margin-top:8px;">📋 Salin SQL</button>
+  FOR ALL USING (true) WITH CHECK (true);
+GRANT ALL ON TABLE public.siwarga_state TO anon, authenticated;</pre>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-sb-sql" style="margin-top:8px;">📋
+                Salin SQL</button>
             </details>
           </form>
         </div>
@@ -932,7 +964,8 @@ CREATE POLICY "Allow public access" ON siwarga_state
 
           <div class="form-group">
             <label for="kas-desc">Uraian / Keterangan</label>
-            <input type="text" id="kas-desc" required placeholder="Contoh: Bayar honor satpam bulan berjalan / Pembelian lampu jalan" />
+            <input type="text" id="kas-desc" required
+              placeholder="Contoh: Bayar honor satpam bulan berjalan / Pembelian lampu jalan" />
           </div>
         </div>
         <div class="modal-footer">
@@ -1136,9 +1169,10 @@ CREATE POLICY "Allow public access" ON siwarga_state
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').catch(() => { });
       });
     }
   </script>
 </body>
+
 </html>
